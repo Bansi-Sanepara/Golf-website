@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fairway Hearts — Golf for Good</title>
+<link rel="stylesheet" href="style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&family=Space+Mono&display=swap" rel="stylesheet">
+<script src="javascript.js"></script>
+  
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="nav-logo">Fairway<span>Hearts</span></div>
+  <div class="nav-links">
+    <a href="#how">How It Works</a>
+    <a href="#plans">Plans</a>
+    <a href="#draw">The Draw</a>
+    <a href="#charities">Charities</a>
+    <a href="#dashboard">Dashboard</a>
+    <div id="navUserArea">
+      <span id="navUserName"></span>
+      <button id="navLogoutBtn" onclick="logout()">Log Out</button>
+      <a href="#" class="nav-cta" id="navGetStarted" onclick="openModal('signup')">Get Started</a>
+    </div>
+  </div>
+  <div class="hamburger" id="hamburger" onclick="toggleMobileNav()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- MOBILE NAV -->
+<div class="mobile-nav" id="mobileNav">
+  <a href="#how" onclick="toggleMobileNav()">How It Works</a>
+  <a href="#plans" onclick="toggleMobileNav()">Plans</a>
+  <a href="#draw" onclick="toggleMobileNav()">The Draw</a>
+  <a href="#charities" onclick="toggleMobileNav()">Charities</a>
+  <a href="#" onclick="openModal('signup');toggleMobileNav()">Get Started →</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-orb orb1"></div>
+  <div class="hero-orb orb2"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-badge"><span class="dot"></span>Golf · Charity · Community</div>
+    <h1>Play Golf.<br>Win Prizes.<br><em>Change Lives.</em></h1>
+    <p>Subscribe to a platform that turns every round into impact. Enter your Stableford scores, join monthly prize draws, and contribute to causes you believe in.</p>
+    <div class="hero-actions">
+      <a href="#" class="btn-primary" onclick="openModal('signup')">Start for Free</a>
+      <a href="#how" class="btn-secondary">See How It Works</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><span class="stat-num">£48k+</span><span class="stat-label">Donated</span></div>
+      <div class="stat"><span class="stat-num">2,400</span><span class="stat-label">Members</span></div>
+      <div class="stat"><span class="stat-num">12</span><span class="stat-label">Charities</span></div>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="score-card-preview">
+      <h3>Your Recent Scores</h3>
+      <div class="score-row"><span class="score-date">24 Mar 2026</span><span class="score-val">32</span></div>
+      <div class="score-row"><span class="score-date">17 Mar 2026</span><span class="score-val">28</span></div>
+      <div class="score-row"><span class="score-date">09 Mar 2026</span><span class="score-val">35</span></div>
+      <div class="score-row"><span class="score-date">02 Mar 2026</span><span class="score-val">30</span></div>
+      <div class="score-row"><span class="score-date">22 Feb 2026</span><span class="score-val">27</span></div>
+      <div class="score-bar"><div class="score-bar-fill"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how-section" id="how">
+  <span class="section-label">The Process</span>
+  <h2 class="section-title">Simple. Rewarding.<br>Meaningful.</h2>
+  <p class="section-sub">Four steps stand between you and a platform that makes every round count.</p>
+  <div class="how-grid">
+    <div class="how-card"><div class="how-num">01</div><div class="how-icon">🏌️</div><h3>Subscribe</h3><p>Choose a monthly or yearly plan. A portion of every subscription goes directly to prize pools and your selected charity.</p></div>
+    <div class="how-card"><div class="how-num">02</div><div class="how-icon">⛳</div><h3>Enter Scores</h3><p>Log your latest 5 Stableford scores after each round. Scores are automatically ranked and used in draw calculations.</p></div>
+    <div class="how-card"><div class="how-num">03</div><div class="how-icon">🎰</div><h3>Join the Draw</h3><p>Monthly draws match your scores against drawn numbers. Match 3, 4, or 5 to win your share of the prize pool.</p></div>
+    <div class="how-card"><div class="how-num">04</div><div class="how-icon">💚</div><h3>Give Back</h3><p>At least 10% of your subscription flows to your chosen charity. Increase your contribution anytime.</p></div>
+  </div>
+</section>
+
+<!-- PLANS -->
+<section class="plans-section" id="plans">
+  <span class="section-label">Membership</span>
+  <h2 class="section-title">Choose Your Plan</h2>
+  <p class="section-sub">Full access to all features. Cancel anytime. Yearly members save and give more.</p>
+  <div class="plans-grid">
+    <div class="plan-card">
+      <div class="plan-name">Monthly</div>
+      <div class="plan-price"><sup>£</sup>9<sub>/mo</sub></div>
+      <div class="plan-desc">All the essentials, month to month.</div>
+      <ul class="plan-features">
+        <li>Stableford score tracking (last 5)</li>
+        <li>Monthly prize draw entry</li>
+        <li>Charity of your choice</li>
+        <li>Full user dashboard</li>
+        <li>Winner verification access</li>
+        <li>Email notifications &amp; draw alerts</li>
+      </ul>
+      <div class="plan-charity">Min. <strong>10%</strong> (£0.90) → Your chosen charity each month</div>
+      <a href="#" class="btn-secondary" style="display:block;text-align:center" onclick="openModal('signup')">Get Monthly</a>
+    </div>
+    <div class="plan-card featured">
+      <div class="plan-badge">Best Value</div>
+      <div class="plan-name">Yearly</div>
+      <div class="plan-price"><sup>£</sup>79<sub>/yr</sub></div>
+      <div class="plan-desc">Save £29 vs monthly. Committed golfers win more.</div>
+      <ul class="plan-features">
+        <li>Everything in Monthly</li>
+        <li>Priority draw weighting</li>
+        <li>Extended charity contribution options</li>
+        <li>Annual giving summary report</li>
+        <li>Early access to new features</li>
+        <li>Dedicated support</li>
+      </ul>
+      <div class="plan-charity">Min. <strong>10%</strong> (£7.90) → Your chosen charity per year</div>
+      <a href="#" class="btn-primary" style="display:block;text-align:center" onclick="openModal('signup')">Get Yearly — Save £29</a>
+    </div>
+  </div>
+</section>
+
+<!-- SCORE SECTION -->
+<section class="score-section" id="scores">
+  <span class="section-label">Score Tracking</span>
+  <h2 class="section-title">Your Performance,<br>Your Proof.</h2>
+  <div class="score-demo-wrap">
+    <div class="score-entry-demo">
+      <h3>Enter Your Score</h3>
+      <!-- shown only when logged out -->
+      <div class="score-login-prompt" id="scoreLoginPrompt">
+        <a onclick="openModal('login')">Log in</a> to track and submit your scores.
+      </div>
+      <div id="scoreInputArea">
+        <div class="score-input-row">
+          <input type="number" class="score-input-field" id="scoreInput" placeholder="32" min="1" max="45">
+          <input type="date" class="score-date-field" id="scoreDateInput">
+        </div>
+        <button class="btn-primary" id="addScoreBtn" style="width:100%;border:none;font-family:'DM Sans',sans-serif" onclick="addScore()">Add Score ✦</button>
+      </div>
+      <div class="score-history">
+        <h4>Your Last 5 Scores</h4>
+        <div id="scoreList">
+          <!-- placeholder rows shown before login -->
+          <div class="score-history-item"><span class="score-dt">24 Mar 2026</span><span class="score-num">32</span><span class="score-rank">Draw Ready</span></div>
+          <div class="score-history-item"><span class="score-dt">17 Mar 2026</span><span class="score-num">28</span><span class="score-rank">Draw Ready</span></div>
+          <div class="score-history-item"><span class="score-dt">09 Mar 2026</span><span class="score-num">35</span><span class="score-rank">Draw Ready</span></div>
+          <div class="score-history-item"><span class="score-dt">02 Mar 2026</span><span class="score-num">30</span><span class="score-rank">Draw Ready</span></div>
+          <div class="score-history-item"><span class="score-dt">22 Feb 2026</span><span class="score-num">27</span><span class="score-rank">Draw Ready</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="score-rules">
+      <h3>Score Rules</h3>
+      <div class="rule-item"><div class="rule-icon">📊</div><div class="rule-text"><h4>Stableford Format</h4><p>Scores must be between 1 and 45 — standard Stableford points from an 18-hole round.</p></div></div>
+      <div class="rule-item"><div class="rule-icon">📅</div><div class="rule-text"><h4>Date Required</h4><p>Each score needs a round date. This timestamps your entry and qualifies it for the right monthly draw.</p></div></div>
+      <div class="rule-item"><div class="rule-icon">🔄</div><div class="rule-text"><h4>Rolling Last 5</h4><p>Only your last 5 scores are kept. Submit a 6th and the oldest drops off automatically.</p></div></div>
+      <div class="rule-item"><div class="rule-icon">🏆</div><div class="rule-text"><h4>Draw Eligibility</h4><p>All 5 scores entered makes you eligible for the monthly draw. Partial entry is still accepted.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- DRAW SECTION -->
+<section class="draw-section" id="draw">
+  <span class="section-label">Prize Draw</span>
+  <h2 class="section-title">Monthly Draw.<br>Real Prizes.</h2>
+  <p class="section-sub">Each month, drawn numbers are matched against subscriber scores. Match more numbers, win more of the pool.</p>
+  <div class="draw-grid">
+    <div class="draw-visual">
+      <h3 style="font-family:'Playfair Display',serif;font-size:1.2rem;margin-bottom:24px;opacity:0.8" id="drawTitle">Latest Draw</h3>
+      <div class="draw-balls">
+        <div class="ball gold" id="b1">—</div>
+        <div class="ball gold" id="b2">—</div>
+        <div class="ball sage" id="b3">—</div>
+        <div class="ball gold" id="b4">—</div>
+        <div class="ball dark" id="b5">—</div>
+      </div>
+      <div style="margin-bottom:24px">
+        <div style="font-size:0.8rem;opacity:0.5;margin-bottom:12px;text-transform:uppercase;letter-spacing:0.1em">Your Score Match</div>
+        <div style="font-family:'Space Mono',monospace;font-size:1.4rem;color:var(--gold)" id="matchResult">Log in to see your match</div>
+        <div style="font-size:0.85rem;opacity:0.6;margin-top:6px" id="matchDesc"></div>
+      </div>
+      <button class="btn-primary" style="border:none;font-family:'DM Sans',sans-serif;cursor:pointer" onclick="simulateDraw()">Simulate Draw ✦</button>
+    </div>
+    <div>
+      <div class="draw-match-types">
+        <div class="match-row"><div><div class="match-label">5-Number Match</div><div style="font-size:0.8rem;opacity:0.5;margin-top:4px">Full jackpot — all 5 numbers</div></div><div style="text-align:right"><div class="match-pool">40%</div><div><span class="match-badge badge-jackpot">Jackpot Rolls</span></div></div></div>
+        <div class="match-row"><div><div class="match-label">4-Number Match</div><div style="font-size:0.8rem;opacity:0.5;margin-top:4px">Excellent result</div></div><div style="text-align:right"><div class="match-pool">35%</div><div><span class="match-badge badge-fixed">Fixed Tier</span></div></div></div>
+        <div class="match-row"><div><div class="match-label">3-Number Match</div><div style="font-size:0.8rem;opacity:0.5;margin-top:4px">Still a win</div></div><div style="text-align:right"><div class="match-pool">25%</div><div><span class="match-badge badge-fixed">Fixed Tier</span></div></div></div>
+      </div>
+      <div style="margin-top:32px;background:rgba(255,255,255,0.04);border:1px solid var(--border);border-radius:16px;padding:24px">
+        <div style="font-size:0.8rem;text-transform:uppercase;letter-spacing:0.1em;opacity:0.5;margin-bottom:16px">Current Prize Pool</div>
+        <div style="font-family:'Playfair Display',serif;font-size:2.5rem;color:var(--gold)">£4,320</div>
+        <div style="font-size:0.85rem;opacity:0.55;margin-top:8px">From 480 active subscribers this month</div>
+        <div style="margin-top:20px;display:flex;flex-direction:column;gap:10px">
+          <div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:0.85rem;opacity:0.7">🏆 Jackpot (5-match)</span><span style="font-family:'Space Mono',monospace;color:var(--gold)">£1,728</span></div>
+          <div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:0.85rem;opacity:0.7">🥈 4-Match Pool</span><span style="font-family:'Space Mono',monospace;color:var(--gold)">£1,512</span></div>
+          <div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:0.85rem;opacity:0.7">🥉 3-Match Pool</span><span style="font-family:'Space Mono',monospace;color:var(--gold)">£1,080</span></div>
+          <div style="height:1px;background:var(--border);margin:6px 0"></div>
+          <div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:0.82rem;opacity:0.5">💚 Charity Contributions</span><span style="font-family:'Space Mono',monospace;color:var(--sage)">£480+</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CHARITY SECTION -->
+<section class="charity-section" id="charities">
+  <span class="section-label">Charitable Giving</span>
+  <h2 class="section-title">Choose Your Cause.</h2>
+  <p class="section-sub">Every subscription funds a charity you believe in. 10% minimum — increase anytime.</p>
+  <div class="charity-search">
+    <input type="text" id="charitySearch" placeholder="Search charities…" oninput="filterCharities(this.value)">
+    <button class="filter-btn active" onclick="filterCategory('all', this)">All</button>
+    <button class="filter-btn" onclick="filterCategory('health', this)">Health</button>
+    <button class="filter-btn" onclick="filterCategory('environment', this)">Environment</button>
+    <button class="filter-btn" onclick="filterCategory('sport', this)">Sport</button>
+  </div>
+  <div class="charity-grid" id="charityGrid">
+    <div class="charity-card" data-category="health">
+      <div class="charity-img charity-img-1">🏥</div>
+      <div class="charity-body">
+        <h3>Children's Heart Foundation</h3>
+        <p>Funding pioneering research and family support for children born with congenital heart conditions across the UK.</p>
+        <div class="charity-footer"><span class="charity-contrib">1,240 members supporting</span><button class="charity-select-btn" onclick="selectCharity('Children\'s Heart Foundation')">Support</button></div>
+      </div>
+    </div>
+    <div class="charity-card" data-category="environment">
+      <div class="charity-img charity-img-3">🌳</div>
+      <div class="charity-body">
+        <h3>ReWild Britain</h3>
+        <p>Restoring native ecosystems and biodiversity across the British Isles through habitat recovery and species reintroduction.</p>
+        <div class="charity-footer"><span class="charity-contrib">980 members supporting</span><button class="charity-select-btn" onclick="selectCharity('ReWild Britain')">Support</button></div>
+      </div>
+    </div>
+    <div class="charity-card" data-category="sport">
+      <div class="charity-img charity-img-4">🏌️</div>
+      <div class="charity-body">
+        <h3>Golf in Schools</h3>
+        <p>Bringing golf to underserved communities and state schools. Equipment, coaching, and a pathway to the sport for every child.</p>
+        <div class="charity-footer"><span class="charity-contrib">760 members supporting</span><button class="charity-select-btn" onclick="selectCharity('Golf in Schools')">Support</button></div>
+      </div>
+    </div>
+    <div class="charity-card" data-category="health">
+      <div class="charity-img charity-img-2">🧠</div>
+      <div class="charity-body">
+        <h3>Mind &amp; Green Spaces</h3>
+        <p>Promoting outdoor activity and natural environments as therapeutic tools for mental health recovery and wellbeing.</p>
+        <div class="charity-footer"><span class="charity-contrib">620 members supporting</span><button class="charity-select-btn" onclick="selectCharity('Mind & Green Spaces')">Support</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DASHBOARD SECTION -->
+<section class="dashboard-section" id="dashboard">
+  <span class="section-label">User Dashboard</span>
+  <h2 class="section-title">Your Hub.</h2>
+  <p class="section-sub">Everything at a glance — subscription, scores, charity impact, and draw participation.</p>
+  <div class="dashboard-preview">
+    <div class="dashboard-header">
+      <h3 id="dashWelcome">Welcome back, Alex</h3>
+      <div class="status-pill"><span class="status-dot"></span> Active Subscriber</div>
+    </div>
+    <div class="dashboard-body">
+      <div class="dash-widget"><div class="dash-widget-icon">💳</div><div class="dash-widget-label">Subscription</div><div class="dash-widget-val">Yearly</div><div class="dash-widget-sub">Renews Jan 2027</div></div>
+      <div class="dash-widget"><div class="dash-widget-icon">⛳</div><div class="dash-widget-label">Scores Entered</div><div class="dash-widget-val" id="dashScoreCount">5/5</div><div class="dash-widget-sub" id="dashScoreStatus">Draw-eligible ✓</div></div>
+      <div class="dash-widget"><div class="dash-widget-icon">💚</div><div class="dash-widget-label">Charity %</div><div class="dash-widget-val">15%</div><div class="dash-widget-sub">Children's Heart Foundation</div></div>
+      <div class="dash-widget"><div class="dash-widget-icon">🎰</div><div class="dash-widget-label">Next Draw</div><div class="draw-next">31 Mar 2026</div><div class="dash-widget-sub">7 days away</div></div>
+      <div class="dash-widget"><div class="dash-widget-icon">🏆</div><div class="dash-widget-label">Total Won</div><div class="dash-widget-val">£240</div><div class="dash-widget-sub">2 wins this year</div></div>
+      <div class="dash-widget"><div class="dash-widget-icon">📊</div><div class="dash-widget-label">Draws Entered</div><div class="dash-widget-val">14</div><div class="dash-widget-sub">Since Jan 2025</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ADMIN SECTION -->
+<section class="admin-section" id="admin">
+  <span class="section-label">Admin Panel</span>
+  <h2 class="section-title">Full Control.</h2>
+  <p class="section-sub">Manage users, configure draws, oversee charities, and verify winners from one powerful dashboard.</p>
+  <div class="admin-tabs">
+    <div class="admin-tab active" onclick="switchAdminTab('users', this)">👥 Users</div>
+    <div class="admin-tab" onclick="switchAdminTab('draw', this)">🎰 Draw</div>
+    <div class="admin-tab" onclick="switchAdminTab('charity', this)">💚 Charities</div>
+    <div class="admin-tab" onclick="switchAdminTab('winners', this)">🏆 Winners</div>
+    <div class="admin-tab" onclick="switchAdminTab('reports', this)">📊 Reports</div>
+  </div>
+  <div class="admin-panel active" id="tab-users">
+    <div class="admin-stats-row">
+      <div class="admin-stat-card"><div class="label">Total Users</div><div class="value">2,414</div></div>
+      <div class="admin-stat-card"><div class="label">Active Subs</div><div class="value">1,986</div></div>
+      <div class="admin-stat-card"><div class="label">Yearly Plans</div><div class="value">1,204</div></div>
+      <div class="admin-stat-card"><div class="label">Lapsed</div><div class="value">428</div></div>
+    </div>
+    <table class="admin-table">
+      <thead><tr><th>Name</th><th>Email</th><th>Plan</th><th>Scores</th><th>Status</th><th>Charity</th></tr></thead>
+      <tbody>
+        <tr><td>Alex Thompson</td><td>alex@example.com</td><td>Yearly</td><td>5/5</td><td><span class="tag tag-active">Active</span></td><td>CHF</td></tr>
+        <tr><td>Maria Santos</td><td>maria@example.com</td><td>Monthly</td><td>4/5</td><td><span class="tag tag-active">Active</span></td><td>ReWild</td></tr>
+        <tr><td>James Patel</td><td>james@example.com</td><td>Yearly</td><td>5/5</td><td><span class="tag tag-active">Active</span></td><td>Golf Schools</td></tr>
+        <tr><td>Sarah O'Brien</td><td>sarah@example.com</td><td>Monthly</td><td>2/5</td><td><span class="tag tag-pending">Pending</span></td><td>Mind &amp; Green</td></tr>
+        <tr><td>Tom Harrigan</td><td>tom@example.com</td><td>Monthly</td><td>0/5</td><td><span class="tag tag-lapsed">Lapsed</span></td><td>—</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="admin-panel" id="tab-draw">
+    <div style="font-family:'Playfair Display',serif;font-size:1.3rem;margin-bottom:20px">March 2026 Draw Configuration</div>
+    <div style="font-size:0.88rem;opacity:0.6;margin-bottom:24px">Configure draw logic, run simulation, then publish official results.</div>
+    <div style="font-size:0.8rem;text-transform:uppercase;letter-spacing:0.1em;opacity:0.5;margin-bottom:12px">Draw Algorithm</div>
+    <div class="draw-mode-toggle">
+      <div class="mode-opt active" onclick="setMode(this)">🎲 Random</div>
+      <div class="mode-opt" onclick="setMode(this)">⚖️ Weighted (Most Frequent)</div>
+      <div class="mode-opt" onclick="setMode(this)">📉 Weighted (Least Frequent)</div>
+    </div>
+    <div class="draw-controls">
+      <button class="ctrl-btn ctrl-secondary" onclick="runSimulation()">▶ Run Simulation</button>
+      <button class="ctrl-btn ctrl-primary" onclick="publishDraw()">🚀 Publish Results</button>
+      <button class="ctrl-btn ctrl-danger" onclick="resetDraw()">↺ Reset Draw</button>
+    </div>
+    <div id="simResult" style="display:none;margin-top:24px;padding:24px;background:rgba(255,255,255,0.04);border:1px solid var(--border);border-radius:16px">
+      <div style="font-size:0.75rem;text-transform:uppercase;letter-spacing:0.1em;opacity:0.5;margin-bottom:16px">Simulation Result</div>
+      <div class="draw-balls" style="justify-content:flex-start">
+        <div class="ball gold" style="width:52px;height:52px;font-size:1rem" id="sim1">—</div>
+        <div class="ball gold" style="width:52px;height:52px;font-size:1rem" id="sim2">—</div>
+        <div class="ball sage" style="width:52px;height:52px;font-size:1rem" id="sim3">—</div>
+        <div class="ball sage" style="width:52px;height:52px;font-size:1rem" id="sim4">—</div>
+        <div class="ball dark" style="width:52px;height:52px;font-size:1rem" id="sim5">—</div>
+      </div>
+      <div style="font-size:0.88rem;opacity:0.65;margin-top:8px" id="simInfo">Drawn from 1,986 active subscribers</div>
+    </div>
+  </div>
+  <div class="admin-panel" id="tab-charity">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:24px">
+      <div style="font-family:'Playfair Display',serif;font-size:1.3rem">Charity Directory</div>
+      <button class="ctrl-btn ctrl-primary" onclick="showToast('✦ Feature', 'Add charity form would open here')">+ Add Charity</button>
+    </div>
+    <table class="admin-table">
+      <thead><tr><th>Name</th><th>Category</th><th>Members</th><th>Total Raised</th><th>Status</th><th>Actions</th></tr></thead>
+      <tbody>
+        <tr><td>Children's Heart Foundation</td><td>Health</td><td>1,240</td><td>£11,160</td><td><span class="tag tag-active">Active</span></td><td><button class="ctrl-btn ctrl-secondary" style="padding:6px 14px;font-size:0.78rem" onclick="showToast('Edit', 'Edit charity panel')">Edit</button></td></tr>
+        <tr><td>ReWild Britain</td><td>Environment</td><td>980</td><td>£8,820</td><td><span class="tag tag-active">Active</span></td><td><button class="ctrl-btn ctrl-secondary" style="padding:6px 14px;font-size:0.78rem" onclick="showToast('Edit', 'Edit charity panel')">Edit</button></td></tr>
+        <tr><td>Golf in Schools</td><td>Sport</td><td>760</td><td>£6,840</td><td><span class="tag tag-active">Active</span></td><td><button class="ctrl-btn ctrl-secondary" style="padding:6px 14px;font-size:0.78rem" onclick="showToast('Edit', 'Edit charity panel')">Edit</button></td></tr>
+        <tr><td>Mind &amp; Green Spaces</td><td>Health</td><td>620</td><td>£5,580</td><td><span class="tag tag-active">Active</span></td><td><button class="ctrl-btn ctrl-secondary" style="padding:6px 14px;font-size:0.78rem" onclick="showToast('Edit', 'Edit charity panel')">Edit</button></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="admin-panel" id="tab-winners">
+    <div style="font-family:'Playfair Display',serif;font-size:1.3rem;margin-bottom:24px">Winner Verification Queue</div>
+    <table class="admin-table">
+      <thead><tr><th>Name</th><th>Match</th><th>Prize</th><th>Proof</th><th>Status</th><th>Action</th></tr></thead>
+      <tbody>
+        <tr><td>Alex Thompson</td><td>4-Match</td><td>£504</td><td><span style="font-size:0.8rem;opacity:0.6">Screenshot submitted</span></td><td><span class="tag tag-pending">Pending</span></td><td style="display:flex;gap:8px;padding-top:14px"><button class="ctrl-btn ctrl-primary" style="padding:6px 14px;font-size:0.78rem" onclick="approveWinner(this)">Approve</button><button class="ctrl-btn ctrl-danger" style="padding:6px 14px;font-size:0.78rem" onclick="showToast('Rejected', 'Submission rejected and user notified')">Reject</button></td></tr>
+        <tr><td>James Patel</td><td>3-Match</td><td>£360</td><td><span style="font-size:0.8rem;opacity:0.6">Screenshot submitted</span></td><td><span class="tag tag-active">Approved</span></td><td><button class="ctrl-btn ctrl-secondary" style="padding:6px 14px;font-size:0.78rem" onclick="showToast('Paid', 'Payment marked as completed')">Mark Paid</button></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="admin-panel" id="tab-reports">
+    <div class="admin-stats-row">
+      <div class="admin-stat-card"><div class="label">Total Prize Pool</div><div class="value">£4,320</div></div>
+      <div class="admin-stat-card"><div class="label">Charity Total</div><div class="value">£32,400</div></div>
+      <div class="admin-stat-card"><div class="label">Draws Run</div><div class="value">24</div></div>
+      <div class="admin-stat-card"><div class="label">Winners Paid</div><div class="value">68</div></div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px">
+      <div style="background:rgba(255,255,255,0.04);border:1px solid var(--border);border-radius:16px;padding:24px">
+        <div style="font-size:0.75rem;text-transform:uppercase;letter-spacing:0.1em;opacity:0.5;margin-bottom:20px">Monthly Draw Stats</div>
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <div style="display:flex;justify-content:space-between"><span style="opacity:0.7">Avg 5-Matches/Month</span><span style="font-family:'Space Mono',monospace;color:var(--gold)">0.4</span></div>
+          <div style="display:flex;justify-content:space-between"><span style="opacity:0.7">Avg 4-Matches/Month</span><span style="font-family:'Space Mono',monospace;color:var(--gold)">8.2</span></div>
+          <div style="display:flex;justify-content:space-between"><span style="opacity:0.7">Avg 3-Matches/Month</span><span style="font-family:'Space Mono',monospace;color:var(--gold)">64.7</span></div>
+          <div style="display:flex;justify-content:space-between"><span style="opacity:0.7">Jackpot Rollovers</span><span style="font-family:'Space Mono',monospace;color:var(--gold)">3</span></div>
+        </div>
+      </div>
+      <div style="background:rgba(255,255,255,0.04);border:1px solid var(--border);border-radius:16px;padding:24px">
+        <div style="font-size:0.75rem;text-transform:uppercase;letter-spacing:0.1em;opacity:0.5;margin-bottom:20px">Charity Breakdown</div>
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <div style="display:flex;justify-content:space-between"><span style="opacity:0.7">Children's Heart</span><span style="font-family:'Space Mono',monospace;color:var(--sage)">£11,160</span></div>
+          <div style="display:flex;justify-content:space-between"><span style="opacity:0.7">ReWild Britain</span><span style="font-family:'Space Mono',monospace;color:var(--sage)">£8,820</span></div>
+          <div style="display:flex;justify-content:space-between"><span style="opacity:0.7">Golf in Schools</span><span style="font-family:'Space Mono',monospace;color:var(--sage)">£6,840</span></div>
+          <div style="display:flex;justify-content:space-between"><span style="opacity:0.7">Mind &amp; Green</span><span style="font-family:'Space Mono',monospace;color:var(--sage)">£5,580</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WINNER VERIFICATION -->
+<section class="verify-section" id="verify">
+  <span class="section-label">Winner Verification</span>
+  <h2 class="section-title">Proof. Approval. Payment.</h2>
+  <p class="section-sub">Winners go through a simple 4-step verification before payout is processed.</p>
+  <div class="verify-flow">
+    <div class="verify-step"><div class="verify-icon">🎯</div><h3>Match Confirmed</h3><p>System auto-detects your score match against draw results and flags your account.</p></div>
+    <div class="verify-step"><div class="verify-icon">📸</div><h3>Upload Proof</h3><p>Submit a screenshot of your scores from the official golf platform you recorded them on.</p></div>
+    <div class="verify-step"><div class="verify-icon">🔍</div><h3>Admin Review</h3><p>Our admin team reviews your submission and approves or rejects within 48 hours.</p></div>
+    <div class="verify-step"><div class="verify-icon">💰</div><h3>Payout</h3><p>Approved winners receive payment. Status updates to Paid and winnings appear in your dashboard.</p></div>
+  </div>
+</section>
+
+<!-- IMPACT NUMBERS -->
+<section class="impact-section">
+  <span class="section-label">Community Impact</span>
+  <h2 class="section-title">The Numbers Speak.</h2>
+  <div class="impact-numbers">
+    <div class="impact-num-card"><div class="impact-num">£48k+</div><div class="impact-num-label">Donated to Charity</div></div>
+    <div class="impact-num-card"><div class="impact-num">2,414</div><div class="impact-num-label">Active Members</div></div>
+    <div class="impact-num-card"><div class="impact-num">12</div><div class="impact-num-label">Partner Charities</div></div>
+    <div class="impact-num-card"><div class="impact-num">68</div><div class="impact-num-label">Prize Winners</div></div>
+    <div class="impact-num-card"><div class="impact-num">24</div><div class="impact-num-label">Monthly Draws</div></div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="logo">Fairway<span>Hearts</span></div>
+      <p>A subscription platform where golf performance meets charitable giving. Every round. Every month. Every cause.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Platform</h4>
+      <a href="#how">How It Works</a>
+      <a href="#plans">Pricing</a>
+      <a href="#draw">The Draw</a>
+      <a href="#charities">Charities</a>
+    </div>
+    <div class="footer-col">
+      <h4>Account</h4>
+      <a href="#" onclick="openModal('signup')">Sign Up</a>
+      <a href="#" onclick="openModal('login')">Log In</a>
+      <a href="#dashboard">Dashboard</a>
+      <a href="#admin">Admin Panel</a>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <a href="#">About</a>
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Service</a>
+      <a href="#">Contact</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 FairwayHearts. Powered by Stripe. Built for good.</p>
+    <div class="footer-social">
+      <a class="social-btn" href="#">𝕏</a>
+      <a class="social-btn" href="#">in</a>
+      <a class="social-btn" href="#">📘</a>
+      <a class="social-btn" href="#">📸</a>
+    </div>
+  </div>
+</footer>
+
+<!-- AUTH MODAL -->
+<div class="modal-overlay" id="authModal" onclick="closeModalOutside(event)">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <h2 id="modalTitle">Get Started</h2>
+    <p id="modalSub">Join 2,400+ golfers making an impact.</p>
+    <div class="modal-tabs">
+      <div class="modal-tab active" id="signupTab" onclick="switchModalTab('signup')">Sign Up</div>
+      <div class="modal-tab" id="loginTab" onclick="switchModalTab('login')">Log In</div>
+    </div>
+
+    <!-- SIGNUP FORM -->
+    <div id="signupForm">
+      <div class="form-row">
+        <div class="form-group">
+          <label>First Name</label>
+          <input type="text" id="signupFirstName" placeholder="Alex">
+        </div>
+        <div class="form-group">
+          <label>Last Name</label>
+          <input type="text" id="signupLastName" placeholder="Thompson">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" id="signupEmail" placeholder="alex@example.com">
+        <div class="form-error" id="signupEmailErr">Please enter a valid email.</div>
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" id="signupPassword" placeholder="Min. 8 characters">
+        <div class="form-error" id="signupPassErr">Password must be at least 8 characters.</div>
+      </div>
+      <div class="form-error" id="signupGeneralErr" style="margin-bottom:12px"></div>
+      <button class="btn-primary" id="signupSubmitBtn" style="width:100%;border:none;font-family:'DM Sans',sans-serif;font-size:1rem" onclick="handleSignup()">
+        Create Account
+      </button>
+    </div>
+
+    <!-- LOGIN FORM -->
+    <div id="loginForm" style="display:none">
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" id="loginEmail" placeholder="alex@example.com">
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" id="loginPassword" placeholder="Your password">
+        <div class="form-error" id="loginErr"></div>
+      </div>
+      <button class="btn-primary" id="loginSubmitBtn" style="width:100%;border:none;font-family:'DM Sans',sans-serif;font-size:1rem" onclick="handleLogin()">
+        Log In
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast">
+  <div class="toast-icon" id="toastIcon">✦</div>
+  <h4 id="toastTitle">Notification</h4>
+  <p id="toastMsg">Message here</p>
+</div>
+</body>
+</html>
